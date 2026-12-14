@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101311">
+  <title>R6 Collection Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="ambient"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">R6</span><span>COLLECTION<span class="muted"> / TRACKER</span></span></a>
+    <div class="top-actions">
+      <span id="connection" class="connection"><i></i> Connecting</span>
+      <button id="login-open" class="button button-quiet">Owner login</button>
+      <button id="logout" class="button button-quiet hidden">Log out</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">RAINBOW SIX SIEGE · PC COLLECTION</p>
+        <h1>Your collection.<br><span>Every item accounted for.</span></h1>
+        <p class="subhead">A public showcase of your Siege cosmetics, backed by a live database.</p>
+      </div>
+      <div class="hero-chip"><span class="pulse"></span> LIVE COLLECTION</div>
+    </section>
+
+    <section class="stats" aria-label="Collection statistics">
+      <article class="stat-card"><span class="stat-label">TOTAL ITEMS</span><strong id="total-count">0</strong><span class="stat-note">Tracked in collection</span></article>
+      <article class="stat-card"><span class="stat-label">BLACK ICE</span><strong id="blackice-count">0</strong><span class="stat-note">Black Ice cosmetics</span></article>
+      <article class="stat-card"><span class="stat-label">CATEGORIES</span><strong id="category-count">0</strong><span class="stat-note">Different item types</span></article>
+    </section>
+
+    <section class="toolbar">
+      <div>
+        <p class="eyebrow">THE ARMORY</p>
+        <h2>Owned items <span id="result-count" class="count-pill">0</span></h2>
+      </div>
+      <div class="filters">
+        <input id="search" type="search" placeholder="Search your collection…" aria-label="Search items">
+        <select id="category-filter" aria-label="Filter by category">
+          <option value="">All categories</option>
+          <option>Weapon Skin</option><option>Uniform</option><option>Headgear</option>
+          <option>Charm</option><option>Operator</option><option>Other</option>
+        </select>
+        <select id="rarity-filter" aria-label="Filter by rarity">
+          <option value="">All rarities</option>
+          <option>Black Ice</option><option>Legendary</option><option>Epic</option>
+          <option>Rare</option><option>Uncommon</option><option>Common</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="item-grid" class="item-grid" aria-live="polite">
+      <div class="empty-state"><div class="empty-icon">R6</div><h3>Loading collection</h3><p>Connecting to the live inventory database…</p></div>
+    </section>
+
+    <section class="bottom-note">
+      <span class="live-dot"></span>
+      Changes made by the owner appear here automatically. This page is public and read-only for visitors.
+    </section>
+  </main>
+
+  <footer><span>R6 COLLECTION TRACKER</span><span>Fan-made project · Not affiliated with Ubisoft</span></footer>
+
+  <dialog id="login-dialog" class="modal">
+    <form id="login-form" class="modal-card">
+      <button type="button" class="modal-close" data-close aria-label="Close">×</button>
+      <p class="eyebrow">COLLECTION MANAGEMENT</p>
+      <h2>Owner login</h2>
+      <p class="modal-copy">Sign in with the account you created in Supabase to add, edit, or remove items.</p>
+      <label>Email<input id="email" type="email" autocomplete="username" required placeholder="you@example.com"></label>
+      <label>Password<input id="password" type="password" autocomplete="current-password" required placeholder="Your password"></label>
+      <button class="button button-primary full" type="submit">Sign in</button>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+  </dialog>
+
+  <dialog id="item-dialog" class="modal">
+    <form id="item-form" class="modal-card">
+      <button type="button" class="modal-close" data-close aria-label="Close">×</button>
+      <p class="eyebrow">COLLECTION MANAGEMENT</p>
+      <h2 id="item-dialog-title">Add an item</h2>
+      <input id="item-id" type="hidden">
+      <label>Item name<input id="item-name" maxlength="90" required placeholder="e.g. R4-C Black Ice"></label>
+      <div class="form-row">
+        <label>Category<select id="item-category"><option>Weapon Skin</option><option>Uniform</option><option>Headgear</option><option>Charm</option><option>Operator</option><option>Other</option></select></label>
+        <label>Rarity<select id="item-rarity"><option>Black Ice</option><option>Legendary</option><option>Epic</option><option>Rare</option><option>Uncommon</option><option>Common</option></select></label>
+      </div>
+      <label>Weapon / operator (optional)<input id="item-weapon" maxlength="60" placeholder="e.g. R4-C / Ash"></label>
+      <label>Image URL (optional)<input id="item-image" type="url" placeholder="https://…"></label>
+      <label>Notes (optional)<textarea id="item-notes" rows="3" maxlength="400" placeholder="Season, source, or any details…"></textarea></label>
+      <div class="form-actions"><button type="button" class="button button-quiet" data-close>Cancel</button><button class="button button-primary" type="submit">Save item</button></div>
+      <p id="item-error" class="error" role="alert"></p>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
