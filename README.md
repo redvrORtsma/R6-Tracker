@@ -54,3 +54,15 @@ For this starter project, create the owner from the Supabase dashboard rather th
 - Images are loaded from the URLs you provide; use image links you have permission to share.
 - Supabase free-tier quotas and availability apply.
 - The page is a fan-made tracker and is not affiliated with Ubisoft.
+
+
+## Add the Universal Weapon Skin category to an existing site
+
+If you already set up the tracker and have inventory items saved:
+
+1. Open your Supabase project → **SQL Editor**.
+2. Open `upgrade-universal-weapon-skins.sql`, copy its contents, and run it once.
+3. Upload the updated `index.html` from this project to the root of your GitHub repository, replacing the old one.
+4. Wait for GitHub Pages to redeploy, then refresh your site.
+
+This migration only updates the allowed category values. It does not delete or modify existing inventory rows or change your access policies.
