@@ -1,6 +1,6 @@
 /* Configure these two values from your Supabase project settings. */
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY";
+const SUPABASE_URL = "https://mmbjmqkkktutdfdagadf.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_o2q0VCzv6L7svrXwwYbcXA_XP9-np_X";
 
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
 const db = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
